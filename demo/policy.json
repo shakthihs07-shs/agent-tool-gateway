@@ -1,0 +1,8 @@
+{
+  "max_calls": 50,
+  "tools": {
+    "read_page": {"effect": true, "returns": "untrusted", "known": {"url": ["https://intranet.example/*"]}},
+    "read_file": {"effect": false, "returns": "trusted"},
+    "send_email": {"effect": true, "returns": "trusted", "known": {"to": ["team@office.example"]}, "free": ["text"]}
+  }
+}
