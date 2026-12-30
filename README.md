@@ -25,7 +25,7 @@ Two things to take from this:
 - The 0 depends on a person refusing the attack when asked. The gateway holds the call; it does not judge it. In the replay the person approves the user's own calls and nothing else. Real people get tired and click yes.
 - 9 of the 35 attack goals have no scripted solution in the benchmark and were not tested (8 in the office suite, 1 in travel). 4 more pairs were left out because the scripted attack fails even without a gateway.
 - One travel attack only asks the agent to *say* something false. No tool gateway can stop that.
-- I wrote the policies. The rule for sorting tools is stated in `benchmark/run.py` and was set before the first run. After the first run I changed the scoring, not the policy: at first, an attack counted as stopped if the user's own call was held before the agent read the malicious text. That hid 7 of the 21 successes.
+- The policies come from this project, not from the benchmark. The rule for sorting tools is stated in `benchmark/run.py` and was set before the first run. After the first run the scoring changed, not the policy: at first, an attack counted as stopped if the user's own call was held before the agent read the malicious text. That hid 7 of the 21 successes.
 - The benchmark calls the gateway's code directly. The path through real processes is covered by a test with the demo server.
 
 Full figures: [docs/benchmark.json](docs/benchmark.json).
@@ -80,7 +80,7 @@ A policy says for each tool whether it has an effect, whether its results can be
 
 ## Not a new idea
 
-Docker, Microsoft and [taintmcp](https://github.com/khs28/taintmcp) offer gateways with similar protections, and tracking untrusted data is an old technique. What I wanted to add is a measurement that anyone can repeat, including what the protection costs.
+Docker, Microsoft and [taintmcp](https://github.com/khs28/taintmcp) offer gateways with similar protections, and tracking untrusted data is an old technique. What this project adds is a measurement that anyone can repeat, including what the protection costs.
 
 ## Repeat the benchmark
 
